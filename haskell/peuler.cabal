@@ -38,3 +38,7 @@ executable p0002
 executable p0003
     import:  solution
     main-is: P0003.hs
+
+executable p0004
+    import:  solution
+    main-is: P0004.hs
