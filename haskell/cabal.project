@@ -1,0 +1,8 @@
+-- Fixes the cabal project root at this directory, so cabal and HLS both
+-- resolve to this package no matter which subdirectory they are invoked from,
+-- rather than inferring a root by walking up from whichever file is open.
+--
+-- It lives here and not at the repository root deliberately. Build tools work
+-- out their scope by scanning outward from a marker file, so a marker at the
+-- root would put every sibling language's tree inside this package's scope.
+packages: .
