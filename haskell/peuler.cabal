@@ -1,0 +1,40 @@
+cabal-version:      3.4
+name:               peuler
+version:            0.1.0.0
+synopsis:           Project Euler solutions in Haskell
+-- SPDX identifier for the public domain dedication in the repository root
+-- LICENSE. Not MIT: this field and that file have to agree.
+license:            Unlicense
+author:             jwa
+build-type:         Simple
+
+-- Everything every solution needs, stated once. Cabal accepts no glob in an
+-- executable stanza, so each problem still needs a stanza written by hand, but
+-- importing the shared settings makes that stanza three lines instead of seven.
+common solution
+    hs-source-dirs:   app
+    -- Lower bound is the base that ships with GHC 9.10. The upper bound is PVP
+    -- convention rather than a tested limit: under PVP the first two components
+    -- together form the major version, and base has never left 4.x, so < 5
+    -- means "until the next wholesale break".
+    build-depends:    base >= 4.20 && < 5
+    -- GHC2024 needs GHC 9.10 or newer. No separate constraint states that,
+    -- because the base bound above already does: base 4.20 is the one that
+    -- ships with 9.10.
+    default-language: GHC2024
+    ghc-options:      -Wall
+
+-- One executable per problem. The alternative, a library of solution modules
+-- behind a single dispatching executable, would couple every problem to a
+-- shared entry point and buys nothing at this size.
+executable p0001
+    import:  solution
+    main-is: P0001.hs
+
+executable p0002
+    import:  solution
+    main-is: P0002.hs
+
+executable p0003
+    import:  solution
+    main-is: P0003.hs
