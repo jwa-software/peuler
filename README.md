@@ -11,6 +11,7 @@ Solutions to [Project Euler](https://projecteuler.net/) problems, written in sev
 | 0001 | Multiples of 3 or 5 | [Haskell](haskell/app/P0001.hs) |
 | 0002 | Even Fibonacci numbers | [Haskell](haskell/app/P0002.hs) |
 | 0003 | Largest prime factor | [Haskell](haskell/app/P0003.hs) |
+| 0004 | Largest palindrome product | [Haskell](haskell/app/P0004.hs) |
 
 This table is maintained by hand and nothing checks it, so a row belongs in the same commit as the solution it describes.
 
